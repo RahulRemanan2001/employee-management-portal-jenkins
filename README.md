@@ -8,6 +8,8 @@ The Employee Management Portal is a simple web application deployed through an a
 
 Whenever code is pushed to the GitHub repository, a GitHub webhook triggers Jenkins. Jenkins retrieves the source code, builds and tests the Docker image, pushes it to Amazon ECR, and deploys the application to a Kubernetes cluster running on Minikube.
 
+The project demonstrates the integration of cloud infrastructure, continuous integration, containerization, container registry management, and container orchestration.
+
 ## Architecture
 
 **CI/CD Workflow:**
@@ -71,7 +73,7 @@ The project uses the following AWS resources:
 
 - **EC2:** Hosts Jenkins, Docker, and Minikube.
 - **IAM Role:** Provides AWS permissions to the EC2 instance.
-- **Amazon ECR:** Stores the Docker container images.
+- **Amazon ECR:** Stores Docker container images.
 - **Region:** Asia Pacific (Hyderabad) – `ap-south-2`.
 
 ### Amazon ECR Repository
@@ -100,7 +102,7 @@ The Jenkins pipeline consists of seven stages:
 
 The application is deployed using a Kubernetes Deployment and Service.
 
-**Deployment configuration:**
+**Deployment Configuration:**
 
 - Deployment name: `employee-portal`
 - Replicas: 2
@@ -124,10 +126,35 @@ employee-management-portal-jenkins/
 ├── Dockerfile
 ├── Jenkinsfile
 │
-└── k8s/
-    ├── deployment.yaml
-    └── service.yaml
+├── k8s/
+│   ├── deployment.yaml
+│   └── service.yaml
+│
+└── documentation/
+    └── Phase 1.docx
 ```
+
+## Project Documentation
+
+The official project documentation is available in the **`documentation/`** folder of this repository.
+
+It contains the detailed implementation guide, including:
+
+- AWS EC2 infrastructure setup.
+- IAM role configuration.
+- Ubuntu environment preparation.
+- Installation and configuration of DevOps tools.
+- Jenkins installation and configuration.
+- Docker containerization.
+- Amazon ECR repository configuration.
+- Kubernetes cluster setup using Minikube.
+- Kubernetes Deployment and Service configuration.
+- Jenkinsfile creation and pipeline configuration.
+- GitHub webhook integration.
+- Application deployment and verification.
+- Configuration screenshots and implementation steps.
+
+Refer to the official documentation for the complete step-by-step implementation procedure.
 
 ## Implementation Steps
 
@@ -153,6 +180,8 @@ Installed and configured:
 
 Created an HTML-based Employee Management Portal and a Dockerfile using Nginx Alpine.
 
+The application was packaged into a Docker image for consistent deployment.
+
 ### 4. Jenkins Pipeline Configuration
 
 Created a declarative Jenkinsfile to automate application verification, Docker image creation, smoke testing, ECR image publishing, and Kubernetes deployment.
@@ -161,9 +190,13 @@ Created a declarative Jenkinsfile to automate application verification, Docker i
 
 Configured Kubernetes Deployment and Service manifests to run two application replicas.
 
+The application is exposed through a NodePort service.
+
 ### 6. GitHub Webhook Integration
 
 Configured a GitHub webhook to automatically trigger the Jenkins pipeline whenever code is pushed to the main branch.
+
+This enables automated application updates without manually triggering Jenkins builds.
 
 ## Verification Results
 
@@ -185,7 +218,7 @@ The updated Version 2 application was verified through the Kubernetes Service us
 
 ## How to Run the Project
 
-### Clone the repository
+### Clone the Repository
 
 ```bash
 git clone https://github.com/RahulRemanan2001/employee-management-portal-jenkins.git
@@ -193,19 +226,19 @@ git clone https://github.com/RahulRemanan2001/employee-management-portal-jenkins
 cd employee-management-portal-jenkins
 ```
 
-### Build the Docker image
+### Build the Docker Image
 
 ```bash
 docker build -t employee-portal .
 ```
 
-### Run the application locally
+### Run the Application Locally
 
 ```bash
 docker run -d -p 8080:80 employee-portal
 ```
 
-Open:
+Open the following URL in your browser:
 
 ```text
 http://localhost:8080
@@ -217,14 +250,17 @@ After configuring the ECR image and registry authentication:
 
 ```bash
 kubectl apply -f k8s/deployment.yaml
+
 kubectl apply -f k8s/service.yaml
 ```
 
-Check the deployment:
+### Verify the Deployment
 
 ```bash
 kubectl get pods
+
 kubectl get deployment
+
 kubectl get services
 ```
 
@@ -240,6 +276,7 @@ kubectl get services
 - Deploying containerized applications using Kubernetes.
 - Managing Kubernetes Deployments, Pods, and Services.
 - Automating application deployments through CI/CD.
+- Integrating multiple DevOps tools into an automated deployment workflow.
 
 ## Future Improvements
 
@@ -249,10 +286,15 @@ kubectl get services
 - Introduce monitoring and logging.
 - Deploy the application on Amazon EKS.
 - Improve application functionality with a backend and database.
+- Integrate automated security and vulnerability scanning.
 
 ## Repository
 
-GitHub: https://github.com/RahulRemanan2001/employee-management-portal-jenkins
+**GitHub Repository:**  
+https://github.com/RahulRemanan2001/employee-management-portal-jenkins
+
+**Official Documentation:**  
+Available in the `documentation/` folder of this repository.
 
 ---
 
